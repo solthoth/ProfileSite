@@ -60,9 +60,9 @@ Uses TS project references — the root `tsconfig.json` is just a solution file 
 
 ### Testing
 
-Vitest with the jsdom environment and Testing Library. Config lives in `vite.config.ts` under the `test` key — note `include: ['src/**/*.{test,spec}.{ts,tsx}']` is deliberately scoped to `src/`, not the default. `src/setupTests.ts` registers `@testing-library/jest-dom` matchers. `src/App.test.tsx` has smoke tests for the header, every experience entry and skill category, and one download link per edition. `src/data/resume.test.ts` imports the Markdown resume (`?raw`) and fails if any experience bullet's text or audience tags in `resume.ts` drift from it, if an edition's PDF is missing, or if the PDFs were generated from a different version of the Markdown.
+Vitest with the jsdom environment and Testing Library. Config lives in `vite.config.ts` under the `test` key — note `include: ['src/**/*.{test,spec}.{ts,tsx}']` is deliberately scoped to `src/`, not the default. `src/setupTests.ts` registers `@testing-library/jest-dom` matchers. `src/App.test.tsx` has smoke tests for the header, every experience entry and skill category, and one download link per edition. `src/components/*.test.tsx` cover per-component behavior: download-link accessible names (WCAG 2.5.3 Label in Name — no `aria-label` overriding visible text; a `.visually-hidden` "Download" prefix instead) and contact links (`rel` on new-tab links). `src/data/resume.test.ts` imports the Markdown resume (`?raw`) and fails if any experience bullet's text or audience tags in `resume.ts` drift from it, if an edition's PDF is missing, or if the PDFs were generated from a different version of the Markdown.
 
-Playwright covers real-browser behavior under `e2e/`, configured in `playwright.config.ts` (`pnpm test:e2e`, `pnpm test:e2e:ui`): PDFs served and downloadable, the sticky download panel, no horizontal scroll at 1440/900/390px, print styles, and axe scans at desktop and phone widths.
+Playwright covers real-browser behavior under `e2e/`, configured in `playwright.config.ts` (`pnpm test:e2e`, `pnpm test:e2e:ui`): PDFs served and downloadable, the sticky download panel, no horizontal scroll at 1440/900/390px, print styles, link safety and keyboard focus (`e2e/links.spec.ts`), and axe scans at desktop and phone widths.
 
 ## Commit hygiene
 
