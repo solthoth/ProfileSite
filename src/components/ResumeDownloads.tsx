@@ -14,12 +14,13 @@ export function ResumeDownloads() {
               className="pack__file"
               href={edition.file}
               download
-              aria-label={`Download the ${edition.label} resume (PDF, ${edition.pages} pages)`}
             >
               <PdfIcon code={EDITION_CODES[edition.id]} />
+              {/* No aria-label: the accessible name must contain the visible text (WCAG 2.5.3). */}
               <span className="pack__file-text">
-                <span className="pack__file-label">{edition.label}</span>
-                <span className="pack__file-meta">{edition.headline}</span>
+                <span className="visually-hidden">Download</span>{' '}
+                <span className="pack__file-label">{edition.label}</span>{' '}
+                <span className="pack__file-meta">{edition.headline}</span>{' '}
                 <span className="pack__file-meta">PDF · {edition.pages} pages</span>
               </span>
             </a>
